@@ -28,7 +28,7 @@ router.post('/resume-score', async (req, res, next) => {
     const hasRealJD = jdText && jdText.length > 100;
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-120b',
       temperature: 0.2,
       max_tokens: 900,
       messages: [
@@ -105,7 +105,7 @@ router.post('/summarize-jd', async (req, res, next) => {
       : `Job Title: ${job.title}\nCompany: ${job.company}\nLocation: ${job.city || 'India'}${job.experience ? `\nExperience: ${job.experience}` : ''}`;
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-120b',
       temperature: 0.3,
       max_tokens: 800,
       messages: [
