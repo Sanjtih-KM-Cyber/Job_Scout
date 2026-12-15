@@ -137,7 +137,7 @@ router.post('/parse', upload.single('resume'), async (req, res, next) => {
     console.log('[Resume] Extracted', rawText.length, 'chars — sending to Groq');
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-120b',
       temperature: 0.1,
       max_tokens: 600,
       messages: [
