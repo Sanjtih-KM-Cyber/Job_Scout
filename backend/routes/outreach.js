@@ -32,7 +32,7 @@ ${resume.summary ? `- Background: ${resume.summary}` : ''}`
       : `Job: ${job.title} at ${job.company}${job.city ? `, ${job.city}` : ''}${job.experience ? ` · ${job.experience}` : ''}${job.salary ? ` · ${job.salary}` : ''}`;
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-120b',
       temperature: 0.75,
       max_tokens: 900,
       messages: [
